@@ -172,18 +172,14 @@ tasks = [
 results = moa.run_batched(tasks)
 ```
 
-### run_concurrently()
+### batch_run()
 
-Process multiple tasks in parallel. Results come back in task order.
+Process multiple tasks one after another, with extra arguments forwarded to each run.
 
 ```python
 tasks = ["Task 1", "Task 2", "Task 3"]
-results = moa.run_concurrently(tasks)
+results = moa.batch_run(tasks)
 ```
-
-<Warning>
-  Every task runs on the same instance, conversation and worker agents, so concurrent tasks can overwrite each other's state. Prefer `run_batched()`, or one `MixtureOfAgents` per task, when results must stay isolated.
-</Warning>
 
 ### arun()
 

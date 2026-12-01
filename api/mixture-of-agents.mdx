@@ -166,6 +166,28 @@ Executes the complete mixture of agents workflow with multiple layers and aggreg
 
 ---
 
+### `batch_run()`
+
+```python
+def batch_run(self, tasks: List[str], *args, **kwargs) -> List[str]
+```
+
+Runs the mixture of agents for a batch of tasks, one after another.
+
+**Parameters:**
+
+<ParamField path="tasks" type="List[str]" required>
+  A list of tasks to be executed by the mixture of agents
+</ParamField>
+
+**Returns:**
+
+<ResponseField name="results" type="List[str]">
+  A list of aggregated responses from the mixture of agents, one for each task
+</ResponseField>
+
+---
+
 ### `run_batched()`
 
 ```python
@@ -185,32 +207,6 @@ Runs the mixture of agents for a batch of tasks sequentially.
 <ResponseField name="results" type="List[str]">
   A list of aggregated responses from the mixture of agents, one for each task
 </ResponseField>
-
----
-
-### `run_concurrently()`
-
-```python
-def run_concurrently(self, tasks: List[str]) -> List[str]
-```
-
-Runs the mixture of agents for a batch of tasks concurrently, on a thread pool with one thread per task.
-
-**Parameters:**
-
-<ParamField path="tasks" type="List[str]" required>
-  A list of tasks to be executed concurrently
-</ParamField>
-
-**Returns:**
-
-<ResponseField name="results" type="List[str]">
-  A list of aggregated responses from the mixture of agents, in task order
-</ResponseField>
-
-<Warning>
-  `run_concurrently()` runs every task on this one instance. Each `run()` replaces `self.conversation` and reuses the same worker agents, so concurrent tasks can overwrite each other's state. Use `run_batched()`, or one `MixtureOfAgents` per task, when results must stay isolated.
-</Warning>
 
 ---
 
